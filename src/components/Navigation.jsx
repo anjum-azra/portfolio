@@ -20,10 +20,11 @@ export default function Navigation({ onOpenCertifications }) {
 
   const navLinks = [
     { name: "About", href: "#about" },
-    { name: "Work", href: "#projects" },
-    { name: "Expertise", href: "#skills" },
-    { name: "Interests", href: "#experience" },
-    { name: "Contact", href: "#contact" },
+    { name: "Focus", href: "#focus" },
+    { name: "Projects", href: "#projects" },
+    { name: "Experience", href: "#experience" },
+    { name: "Skills", href: "#skills" },
+    { name: "Connect", href: "#contact" },
   ];
 
   return (

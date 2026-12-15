@@ -37,27 +37,30 @@ export default function Hero() {
           
           <div className="flex flex-col flex-1 max-w-4xl">
             <motion.div variants={item}>
-              <span className="text-5xl lg:text-[80px] leading-[1.1] font-serif font-bold text-ivory tracking-tight block mb-2 shimmer-text">
+              <span className="text-xs tracking-[0.28em] uppercase font-mono text-gold-bright/90 block mb-4">
+                {personalProfile.name}
+              </span>
+              <span className="text-4xl sm:text-5xl lg:text-[72px] leading-[1.08] font-serif font-bold text-ivory tracking-tight block mb-2 shimmer-text">
                 Hey, I'm Anjum Azra,
               </span>
             </motion.div>
             <motion.h1
               variants={item}
-              className="text-5xl lg:text-[80px] leading-[1.1] font-serif font-bold tracking-tight mb-8 shimmer-text"
+              className="text-3xl sm:text-4xl lg:text-[54px] leading-[1.15] font-serif font-semibold tracking-tight mb-8 text-gold-bright"
             >
-              AI & DATA SCIENCE<br/>DEVELOPER
+              AI &amp; Data Science Developer
             </motion.h1>
 
             <motion.div variants={item} className="max-w-2xl">
-              <h2 className="text-2xl md:text-4xl font-serif text-ivory leading-tight mb-6">
-                I build <i className="italic text-gold-bright">intelligent</i> digital experiences that turn data into <i className="italic text-gold-bright">meaningful</i> solutions.
+              <h2 className="text-xl md:text-3xl font-serif text-ivory leading-snug mb-6">
+                I build <i className="italic text-gold-bright">intelligent</i> AI systems and data-driven products that help teams make <i className="italic text-gold-bright">faster, smarter</i> decisions.
               </h2>
               
-              <p className="text-base font-sans text-bluegray leading-relaxed mb-10 max-w-md">
-                I am an IT student and developer working across Artificial Intelligence, Data Science, Generative AI, Full-Stack Development, and Data Analytics.
+              <p className="text-sm md:text-base font-sans text-bluegray leading-relaxed mb-10 max-w-lg">
+                Working across Machine Learning, Hybrid RAG, Generative AI, Data Analytics, and Full-Stack Engineering — turning complex data into reliable, production-ready workflows.
               </p>
 
-              <div className="flex flex-wrap items-center gap-8 md:gap-12 mt-4">
+              <div className="flex flex-wrap items-center gap-8 md:gap-10 mt-4">
                 <div className="flex flex-col sm:flex-row gap-6 sm:gap-8">
                   <a
                     href="#projects"
@@ -77,12 +80,15 @@ export default function Hero() {
                   </a>
                 </div>
 
-                <div className="flex items-center gap-6">
-                  <a href={personalProfile.github} target="_blank" rel="noreferrer" className="text-[10px] tracking-widest uppercase font-sans text-ivory hover:text-gold hover:drop-shadow-glow-gold transition-all border-b border-ivory/30 hover:border-gold pb-0.5">
-                    GitHub
+                <div className="flex flex-wrap items-center gap-5">
+                  <a href={personalProfile.linkedin} target="_blank" rel="noreferrer" className="text-[10px] tracking-widest uppercase font-mono text-ivory/90 hover:text-gold hover:drop-shadow-glow-gold transition-all border-b border-ivory/30 hover:border-gold pb-0.5">
+                    {personalProfile.linkedinHandle}
                   </a>
-                  <a href={personalProfile.linkedin} target="_blank" rel="noreferrer" className="text-[10px] tracking-widest uppercase font-sans text-ivory hover:text-gold hover:drop-shadow-glow-gold transition-all border-b border-ivory/30 hover:border-gold pb-0.5">
-                    LinkedIn
+                  <a href={personalProfile.github} target="_blank" rel="noreferrer" className="text-[10px] tracking-widest uppercase font-mono text-ivory/90 hover:text-gold hover:drop-shadow-glow-gold transition-all border-b border-ivory/30 hover:border-gold pb-0.5">
+                    GitHub/{personalProfile.githubHandle}
+                  </a>
+                  <a href={`mailto:${personalProfile.email}`} className="text-[10px] tracking-widest uppercase font-mono text-ivory/90 hover:text-gold hover:drop-shadow-glow-gold transition-all border-b border-ivory/30 hover:border-gold pb-0.5">
+                    {personalProfile.email}
                   </a>
                 </div>
               </div>

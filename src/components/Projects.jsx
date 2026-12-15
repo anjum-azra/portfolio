@@ -19,9 +19,15 @@ export default function Projects() {
           viewport={{ once: true }}
           className="mb-16 md:mb-24 pb-8 border-b border-navy/20"
         >
-          <h2 className="text-5xl md:text-8xl font-serif font-normal text-navy tracking-tight">
-            SELECTED WORKS
+          <span className="text-xs font-mono uppercase tracking-[0.25em] text-sceptre block mb-3">
+            03 — Projects
+          </span>
+          <h2 className="text-5xl md:text-8xl font-serif font-normal text-navy tracking-tight uppercase mb-6">
+            Selected Projects
           </h2>
+          <p className="text-sm md:text-base font-sans text-muted max-w-2xl leading-relaxed">
+            A selection of full-stack, data science, and AI projects.
+          </p>
         </motion.div>
 
         <div className="flex flex-col gap-24">
@@ -31,8 +37,7 @@ export default function Projects() {
             const projectImages = {
               "tkr-microgreens": "/tkr_microgreens_pic.jpg",
               "ai-accessibility-auditor": "/ai_auditor_pic.png",
-              "smart-governance-assistant": "/smart_governance_pic.jpg",
-              "prompt-injector": "/prompt_injector_pic.jpg"
+              "smart-governance-assistant": "/smart_governance_pic.jpg"
             };
 
             const imageUrl = projectImages[project.id] || "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2000&auto=format&fit=crop";
@@ -66,17 +71,17 @@ export default function Projects() {
                   {/* Content */}
                   <div className="flex flex-col w-full lg:w-1/2 py-4">
                     <div className="flex items-center gap-4 mb-4">
-                      <span className="text-[10px] uppercase tracking-widest text-muted shrink-0">
-                        0{idx + 1}
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-sceptre shrink-0">
+                        {project.category || `0${idx + 1}`}
                       </span>
                       <div className="h-[1px] bg-navy/20 flex-grow" />
-                      <span className="text-[10px] uppercase tracking-widest text-muted shrink-0">
-                        {project.role}
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-navy bg-gold/20 border border-gold/40 px-2.5 py-0.5 rounded-full shrink-0">
+                        {project.status}
                       </span>
                     </div>
 
-                    <h3 className="text-3xl md:text-4xl font-serif text-navy leading-tight mb-4 group-hover:text-sceptre transition-colors duration-300">
-                      {project.name}
+                    <h3 className="text-2xl md:text-4xl font-serif text-navy leading-tight mb-4 group-hover:text-sceptre transition-colors duration-300">
+                      {project.name}{project.subtitle ? ` — ${project.subtitle}` : ""}
                     </h3>
 
                     <p className="text-sm font-sans text-muted leading-relaxed mb-8">
@@ -102,13 +107,18 @@ export default function Projects() {
                       <div className="flex items-center gap-8 pt-4 border-t border-subtle">
                         {project.demo && (
                           <a href={project.demo} target="_blank" rel="noreferrer" className="text-xs font-semibold uppercase tracking-widest text-navy hover:text-sceptre transition-colors flex items-center gap-2">
-                            View Project &rarr;
+                            Live Demo &rarr;
                           </a>
                         )}
                         {project.repo && (
                           <a href={project.repo} target="_blank" rel="noreferrer" className="text-xs font-semibold uppercase tracking-widest text-muted hover:text-sceptre transition-colors">
-                            GitHub
+                            Source Code
                           </a>
+                        )}
+                        {!project.demo && !project.repo && (
+                          <span className="text-[10px] font-mono uppercase tracking-widest text-muted">
+                            In Active Development
+                          </span>
                         )}
                       </div>
                     </div>

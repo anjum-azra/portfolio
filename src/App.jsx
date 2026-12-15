@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from "react";
 import Lenis from "lenis";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import CustomCursor from "./components/CustomCursor";
 import Navigation from "./components/Navigation";
 import Hero from "./components/Hero";
 import AmbientBackground from "./components/AmbientBackground";
 import Marquee from "./components/Marquee";
 import About from "./components/About";
+import FocusAreas from "./components/FocusAreas";
 import Projects from "./components/Projects";
-import Skills from "./components/Skills";
 import Experience from "./components/Experience";
+import Skills from "./components/Skills";
 import Footer from "./components/Footer";
 import Loader from "./components/Loader";
 import CertificationsModal from "./components/CertificationsModal";
@@ -19,24 +19,31 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [isCertOpen, setIsCertOpen] = useState(false);
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   // Anti-Copy / Anti-Screenshot Deterrents
   useEffect(() => {
     // Disable Right Click
     const handleContextMenu = (e) => e.preventDefault();
-    
+
     // Disable common screenshot/dev-tools shortcuts
     const handleKeyDown = (e) => {
       // Prevent PrintScreen key
-      if (e.key === 'PrintScreen') {
-        navigator.clipboard.writeText(''); // Attempt to clear clipboard
+      if (e.key === "PrintScreen") {
+        navigator.clipboard.writeText(""); // Attempt to clear clipboard
         e.preventDefault();
       }
-      
+
       // Prevent Ctrl+S, Ctrl+P, Ctrl+U (view source), F12 (dev tools), Ctrl+Shift+I/J/C
       if (
-        (e.ctrlKey && ['s', 'p', 'u'].includes(e.key.toLowerCase())) ||
-        e.key === 'F12' ||
-        (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))
+        (e.ctrlKey && ["s", "p", "u"].includes(e.key.toLowerCase())) ||
+        e.key === "F12" ||
+        (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(e.key.toLowerCase()))
       ) {
         e.preventDefault();
       }
@@ -44,12 +51,12 @@ export default function App() {
 
     document.addEventListener("contextmenu", handleContextMenu);
     document.addEventListener("keydown", handleKeyDown);
-    
+
     // Add non-selectable styling
     document.body.style.userSelect = "none";
     document.body.style.webkitUserSelect = "none";
     document.body.style.webkitTouchCallout = "none"; // Prevents long-press save image on iOS
-    
+
     // Prevent dragging images
     const handleDragStart = (e) => e.preventDefault();
     document.addEventListener("dragstart", handleDragStart);
@@ -94,14 +101,16 @@ export default function App() {
 
   return (
     <div className="bg-bg text-navy selection:bg-navy selection:text-bg font-sans antialiased">
-      <CustomCursor />`n      <motion.div className="fixed top-0 left-0 right-0 h-1 bg-gold z-[999999] origin-left shadow-glow-gold" style={{ scaleX: useSpring(useScroll().scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 }) }} />
-      
-      
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-1 bg-gold z-[999999] origin-left shadow-glow-gold"
+        style={{ scaleX }}
+      />
+
       <AnimatePresence mode="wait">
         {loading ? (
           <Loader key="loader" onComplete={() => setLoading(false)} />
         ) : (
-          <motion.div 
+          <motion.div
             key="content"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -113,9 +122,10 @@ export default function App() {
               <Hero />
               <Marquee />
               <About />
+              <FocusAreas />
               <Projects />
-              <Skills />
               <Experience />
+              <Skills />
             </main>
             <Footer />
           </motion.div>
